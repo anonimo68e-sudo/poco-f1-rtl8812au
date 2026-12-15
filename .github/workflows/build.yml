@@ -4,13 +4,15 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    env:
+      CROSS_COMPILE_ARM32: arm-linux-gnueabi-
     steps:
       - uses: actions/checkout@v4
 
       - name: Dependencias
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld llvm gcc-aarch64-linux-gnu bc bison flex libssl-dev libelf-dev make git zip
+          sudo apt-get install -y clang lld llvm gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi bc bison flex libssl-dev libelf-dev make git zip
 
       - name: Descargar kernel
         run: git clone --depth=1 -b fourteen https://github.com/DX4GREY/kernel_xiaomi_sdm845.git kernel
